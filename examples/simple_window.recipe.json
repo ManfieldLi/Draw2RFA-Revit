@@ -1,0 +1,41 @@
+{
+  "family": {
+    "name": "Simple Window",
+    "category": "Windows",
+    "unit": "mm"
+  },
+  "parameters": [
+    {
+      "name": "Width",
+      "type": "length",
+      "default": 1200
+    },
+    {
+      "name": "Height",
+      "type": "length",
+      "default": 1500
+    },
+    {
+      "name": "Depth",
+      "type": "length",
+      "default": 120
+    }
+  ],
+  "geometry": [
+    {
+      "id": "outer_frame",
+      "kind": "rectangular_extrusion",
+      "width": {
+        "parameter": "Width"
+      },
+      "height": {
+        "parameter": "Height"
+      },
+      "depth": {
+        "parameter": "Depth"
+      },
+      "material": "Frame"
+    }
+  ]
+}
+

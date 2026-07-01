@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://draw2rfa.dev/schema/family.recipe.schema.json",
+  "title": "Draw2RFA Family Recipe",
+  "type": "object",
+  "required": ["family", "geometry"],
+  "additionalProperties": false,
+  "properties": {
+    "family": {
+      "type": "object",
+      "required": ["name", "category"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "category": { "type": "string", "minLength": 1 },
+        "unit": { "type": "string", "enum": ["mm"], "default": "mm" }
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "required": ["name", "default"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "type": { "type": "string", "enum": ["length"], "default": "length" },
+          "default": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
+    },
+    "geometry": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/rectangularExtrusion" }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "dimension": {
+      "oneOf": [
+        { "type": "number", "exclusiveMinimum": 0 },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "required": ["value"],
+              "properties": {
+                "value": { "type": "number", "exclusiveMinimum": 0 }
+              }
+            },
+            {
+              "required": ["parameter"],
+              "properties": {
+                "parameter": { "type": "string", "minLength": 1 }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "rectangularExtrusion": {
+      "type": "object",
+      "required": ["id", "kind", "width", "height", "depth"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "const": "rectangular_extrusion" },
+        "width": { "$ref": "#/$defs/dimension" },
+        "height": { "$ref": "#/$defs/dimension" },
+        "depth": { "$ref": "#/$defs/dimension" },
+        "material": { "type": "string" }
+      }
+    }
+  }
+}
+

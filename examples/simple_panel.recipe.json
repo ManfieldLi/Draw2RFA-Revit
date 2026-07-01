@@ -1,0 +1,41 @@
+{
+  "family": {
+    "name": "Simple Panel",
+    "category": "Generic Models",
+    "unit": "mm"
+  },
+  "parameters": [
+    {
+      "name": "Width",
+      "type": "length",
+      "default": 900
+    },
+    {
+      "name": "Height",
+      "type": "length",
+      "default": 2100
+    },
+    {
+      "name": "Thickness",
+      "type": "length",
+      "default": 45
+    }
+  ],
+  "geometry": [
+    {
+      "id": "panel_body",
+      "kind": "rectangular_extrusion",
+      "width": {
+        "parameter": "Width"
+      },
+      "height": {
+        "parameter": "Height"
+      },
+      "depth": {
+        "parameter": "Thickness"
+      },
+      "material": "Panel"
+    }
+  ]
+}
+

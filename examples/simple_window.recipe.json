@@ -21,6 +21,21 @@
       "default": 120
     }
   ],
+  "materials": [
+    {
+      "name": "Frame",
+      "color": "#5B6770"
+    },
+    {
+      "name": "Glass",
+      "color": "#A7D8F0",
+      "transparency": 65
+    },
+    {
+      "name": "Handle",
+      "color": "#2F2F2F"
+    }
+  ],
   "geometry": [
     {
       "id": "outer_frame",
@@ -35,7 +50,29 @@
         "parameter": "Depth"
       },
       "material": "Frame"
+    },
+    {
+      "id": "glass_pane",
+      "kind": "rectangular_extrusion",
+      "width": 1060,
+      "height": 1360,
+      "depth": 12,
+      "origin": {
+        "x": 0,
+        "y": 0
+      },
+      "material": "Glass"
+    },
+    {
+      "id": "round_handle",
+      "kind": "circular_extrusion",
+      "diameter": 36,
+      "depth": 24,
+      "origin": {
+        "x": 450,
+        "y": 0
+      },
+      "material": "Handle"
     }
   ]
 }
-

@@ -13,7 +13,32 @@
       "properties": {
         "name": { "type": "string", "minLength": 1 },
         "category": { "type": "string", "minLength": 1 },
-        "unit": { "type": "string", "enum": ["mm"], "default": "mm" }
+        "unit": {
+          "type": "string",
+          "enum": ["mm", "cm", "m", "in", "ft"],
+          "default": "mm"
+        }
+      }
+    },
+    "materials": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "transparency": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
       }
     },
     "parameters": {
@@ -35,7 +60,8 @@
       "minItems": 1,
       "items": {
         "oneOf": [
-          { "$ref": "#/$defs/rectangularExtrusion" }
+          { "$ref": "#/$defs/rectangularExtrusion" },
+          { "$ref": "#/$defs/circularExtrusion" }
         ]
       }
     }
@@ -47,22 +73,29 @@
         {
           "type": "object",
           "additionalProperties": false,
+          "properties": {
+            "value": { "type": "number", "exclusiveMinimum": 0 },
+            "parameter": { "type": "string", "minLength": 1 }
+          },
           "oneOf": [
             {
-              "required": ["value"],
-              "properties": {
-                "value": { "type": "number", "exclusiveMinimum": 0 }
-              }
+              "required": ["value"]
             },
             {
-              "required": ["parameter"],
-              "properties": {
-                "parameter": { "type": "string", "minLength": 1 }
-              }
+              "required": ["parameter"]
             }
           ]
         }
       ]
+    },
+    "origin": {
+      "type": "object",
+      "default": { "x": 0, "y": 0 },
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
     },
     "rectangularExtrusion": {
       "type": "object",
@@ -74,9 +107,27 @@
         "width": { "$ref": "#/$defs/dimension" },
         "height": { "$ref": "#/$defs/dimension" },
         "depth": { "$ref": "#/$defs/dimension" },
-        "material": { "type": "string" }
+        "origin": { "$ref": "#/$defs/origin" },
+        "material": { "type": "string", "minLength": 1 }
+      }
+    },
+    "circularExtrusion": {
+      "type": "object",
+      "required": ["id", "kind", "depth"],
+      "additionalProperties": false,
+      "oneOf": [
+        { "required": ["radius"] },
+        { "required": ["diameter"] }
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "const": "circular_extrusion" },
+        "radius": { "$ref": "#/$defs/dimension" },
+        "diameter": { "$ref": "#/$defs/dimension" },
+        "depth": { "$ref": "#/$defs/dimension" },
+        "origin": { "$ref": "#/$defs/origin" },
+        "material": { "type": "string", "minLength": 1 }
       }
     }
   }
 }
-

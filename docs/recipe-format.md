@@ -1,7 +1,8 @@
 # Recipe Format
 
 The recipe format describes a Revit family in JSON. The current alpha supports
-millimeter units, length parameters, and rectangular extrusion geometry.
+`mm`, `cm`, `m`, `in`, and `ft` units, length parameters, material definitions,
+and rectangular or circular extrusion geometry.
 
 ## Family
 
@@ -27,6 +28,20 @@ Parameters are named values that can be referenced by geometry.
 }
 ```
 
+## Materials
+
+Materials are optional, but declaring them makes validation stricter: geometry
+that references a material must use one of the declared names.
+
+```json
+{
+  "materials": [
+    { "name": "Frame", "color": "#5B6770" },
+    { "name": "Glass", "color": "#A7D8F0", "transparency": 65 }
+  ]
+}
+```
+
 ## Dimensions
 
 A dimension can be a direct number:
@@ -43,6 +58,8 @@ Or a parameter reference:
 
 ## Geometry
 
+Rectangular extrusions use width, height, and depth:
+
 ```json
 {
   "geometry": [
@@ -52,12 +69,30 @@ Or a parameter reference:
       "width": { "parameter": "Width" },
       "height": { "parameter": "Height" },
       "depth": { "parameter": "Thickness" },
+      "origin": { "x": 0, "y": 0 },
       "material": "Panel"
     }
   ]
 }
 ```
 
-The alpha generator uses parameter defaults to create fixed starter geometry.
-Constraint-driven geometry is planned for the next milestone.
+Circular extrusions use exactly one of `radius` or `diameter` plus a depth:
 
+```json
+{
+  "geometry": [
+    {
+      "id": "round_handle",
+      "kind": "circular_extrusion",
+      "diameter": 36,
+      "depth": 24,
+      "origin": { "x": 450, "y": 0 },
+      "material": "Handle"
+    }
+  ]
+}
+```
+
+The optional `origin` is a 2D center offset in the recipe unit. The alpha
+generator still uses parameter defaults to create fixed starter geometry.
+Constraint-driven geometry is planned for the next milestone.

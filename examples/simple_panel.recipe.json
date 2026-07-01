@@ -21,6 +21,12 @@
       "default": 45
     }
   ],
+  "materials": [
+    {
+      "name": "Panel",
+      "color": "#C9B18A"
+    }
+  ],
   "geometry": [
     {
       "id": "panel_body",
@@ -38,4 +44,3 @@
     }
   ]
 }
-

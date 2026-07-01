@@ -16,11 +16,14 @@ class RevitCSharpTests(unittest.TestCase):
         source = generate_command(recipe)
 
         self.assertIn("public class SimpleWindowCommand : IExternalCommand", source)
-        self.assertIn('SetLengthParameter(familyManager, "Width", 1200);', source)
+        self.assertIn('SetLengthParameter(familyManager, "Width", 1200, recipeUnit);', source)
+        self.assertIn("ForgeTypeId recipeUnit = UnitTypeId.Millimeters;", source)
         self.assertIn("NewExtrusion", source)
         self.assertIn('outerFrameExtrusion.Name = "outer_frame";', source)
+        self.assertIn('EnsureMaterial(doc, "Glass", "#A7D8F0", 65);', source)
+        self.assertIn("CreateCircleExtrusion(", source)
+        self.assertIn('ApplyMaterial(doc, roundHandleExtrusion, "Handle");', source)
 
 
 if __name__ == "__main__":
     unittest.main()
-

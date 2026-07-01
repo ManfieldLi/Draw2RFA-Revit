@@ -10,9 +10,12 @@
 
 ## Milestone 1: Useful Family Geometry
 
+- [x] Material creation and assignment
+- [x] Circular extrusion primitive
+- [x] 2D origin offsets for starter geometry
+- [x] Stricter dimension and material validation
 - [ ] Rectangular voids for windows, frames, and openings
 - [ ] Multiple extrusion planes
-- [ ] Material creation and assignment
 - [ ] Recipe preview image export
 
 ## Milestone 2: Real Parametric Families
@@ -37,4 +40,3 @@
 - [ ] Dynamo export
 - [ ] Revit add-in proof of concept
 - [ ] CI checks for recipes and generated code snapshots
-

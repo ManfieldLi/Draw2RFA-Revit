@@ -9,9 +9,9 @@ Revit to build a family from an open JSON recipe.
 
 ## Status
 
-Alpha. The first milestone converts a `family.recipe.json` file into a C#
-Revit API external command that creates default family parameters and simple
-extrusion geometry.
+Alpha. The current generator converts a `family.recipe.json` file into a C#
+Revit API external command that creates default family parameters, basic
+materials, and rectangular or circular extrusion geometry.
 
 ## Why This Exists
 
@@ -53,6 +53,11 @@ python -m unittest discover -s tests
     { "name": "Height", "type": "length", "default": 1500 },
     { "name": "Depth", "type": "length", "default": 120 }
   ],
+  "materials": [
+    { "name": "Frame", "color": "#5B6770" },
+    { "name": "Glass", "color": "#A7D8F0", "transparency": 65 },
+    { "name": "Handle", "color": "#2F2F2F" }
+  ],
   "geometry": [
     {
       "id": "outer_frame",
@@ -61,6 +66,14 @@ python -m unittest discover -s tests
       "height": { "parameter": "Height" },
       "depth": { "parameter": "Depth" },
       "material": "Frame"
+    },
+    {
+      "id": "round_handle",
+      "kind": "circular_extrusion",
+      "diameter": 36,
+      "depth": 24,
+      "origin": { "x": 450, "y": 0 },
+      "material": "Handle"
     }
   ]
 }
@@ -71,13 +84,15 @@ python -m unittest discover -s tests
 Supported in the alpha generator:
 
 - JSON recipe loading and validation.
-- Length parameters with default millimeter values.
-- Rectangular extrusion primitives.
+- Length parameters with default values in `mm`, `cm`, `m`, `in`, or `ft`.
+- Positive, finite dimension validation and strict unknown-field detection.
+- Material definitions with hex colors and transparency.
+- Rectangular and circular extrusion primitives with 2D origin offsets.
 - C# Revit API command generation for Revit 2022+ style APIs.
 
 Planned next:
 
-- Voids and nested rectangular frame profiles.
+- Voids and nested frame profiles.
 - Reference planes and dimension constraints.
 - PDF/image dimension extraction into recipes.
 - pyRevit runner for faster local testing.
